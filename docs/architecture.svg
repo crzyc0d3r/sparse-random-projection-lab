@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="781" height="1012" viewBox="0 0 781 1012" role="img" aria-labelledby="title description">
+  <title id="title">Sparse random projections for clustering workflow from data.py to plot.py</title>
+  <desc id="description">data.py make_blobs (seeded) → X: 3000 x 2000. X: 3000 x 2000 → K-Means baseline. X: 3000 x 2000 → projector SparseRandomProjection / GaussianRandomProjection / PCA. projector SparseRandomProjection / GaussianRandomProjection / PCA → X_proj: 3000 x k. X_proj: 3000 x k → K-Means (k clusters). K-Means (k clusters) → silhouette, ARI, time. X: 3000 x 2000 → jl.py distance_preservation sample 300 rows, pairwise rel. error. X_proj: 3000 x k → jl.py distance_preservation sample 300 rows, pairwise rel. error. silhouette, ARI, time → ResultRow -&gt; results/*.csv. jl.py distance_preservation sample 300 rows, pairwise rel. error → ResultRow -&gt; results/*.csv. K-Means baseline → ResultRow -&gt; results/*.csv. ResultRow -&gt; results/*.csv → plot.py PNG (log-x) or ASCII.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-clock" class="glyph"><circle cx="24" cy="24" r="20"/><path d="M24 11v14l9 6"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+    <g id="i-filter" class="glyph"><path d="M4 7h40L29 25v13l-10 5V25ZM12 16h24"/></g>
+    <g id="i-graph" class="glyph"><path d="m12 13 13 11-14 12m14-12 11-15M25 24l12 11"/><circle cx="10" cy="11" r="6"/><circle cx="25" cy="24" r="6"/><circle cx="38" cy="8" r="5"/><circle cx="9" cy="38" r="5"/><circle cx="39" cy="37" r="6"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+  </defs>
+  <rect x="1" y="1" width="779" height="1010" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M366.5,76.34 C366.5,86.06 366.5,96.65 366.5,106.81" class="edge-bg"/><path d="M366.5,76.34 C366.5,86.06 366.5,96.65 366.5,106.81" class="edge"/><polygon class="arrow" points="370.11,106.49 366.5,116.79 362.9,106.49"/></g>
+    <g class="gray"><path d="M264.33,187.51 C239.39,199 214.46,214.21 195.5,234 154.67,276.63 133.42,342.55 123.11,386.94" class="edge-bg"/><path d="M264.33,187.51 C239.39,199 214.46,214.21 195.5,234 154.67,276.63 133.42,342.55 123.11,386.94" class="edge"/><polygon class="arrow" points="126.64,387.68 120.92,396.97 119.59,386.14"/></g>
+    <g class="gray"><path d="M366.5,189.41 C366.5,198.67 366.5,209.11 366.5,219.72" class="edge-bg"/><path d="M366.5,189.41 C366.5,198.67 366.5,209.11 366.5,219.72" class="edge"/><polygon class="arrow" points="370.11,219.44 366.5,229.74 362.9,219.44"/></g>
+    <g class="gray"><path d="M366.5,356.12 C366.5,366.25 366.5,376.64 366.5,386.4" class="edge-bg"/><path d="M366.5,356.12 C366.5,366.25 366.5,376.64 366.5,386.4" class="edge"/><polygon class="arrow" points="370.11,386.36 366.5,396.66 362.9,386.36"/></g>
+    <g class="gray"><path d="M341.02,469.23 C329.63,484.07 316.05,501.79 303.79,517.77" class="edge-bg"/><path d="M341.02,469.23 C329.63,484.07 316.05,501.79 303.79,517.77" class="edge"/><polygon class="arrow" points="306.68,519.94 297.55,525.92 300.96,515.55"/></g>
+    <g class="gray"><path d="M269.5,597.73 C269.5,611.71 269.5,628.23 269.5,643.46" class="edge-bg"/><path d="M269.5,597.73 C269.5,611.71 269.5,628.23 269.5,643.46" class="edge"/><polygon class="arrow" points="273.11,643.3 269.5,653.6 265.9,643.3"/></g>
+    <g class="gray"><path d="M468.95,182.69 C495.12,194.31 520.61,210.78 537.5,234 594.07,311.74 592.89,428.34 585.31,499.69" class="edge-bg"/><path d="M468.95,182.69 C495.12,194.31 520.61,210.78 537.5,234 594.07,311.74 592.89,428.34 585.31,499.69" class="edge"/><polygon class="arrow" points="588.9,500.05 584.12,509.86 581.73,499.21"/></g>
+    <g class="gray"><path d="M421.69,469.4 C440.39,480.72 461.83,493.69 482.64,506.29" class="edge-bg"/><path d="M421.69,469.4 C440.39,480.72 461.83,493.69 482.64,506.29" class="edge"/><polygon class="arrow" points="484.49,503.19 491.43,511.61 480.75,509.36"/></g>
+    <g class="gray"><path d="M269.5,726.29 C269.5,735.84 269.5,746.44 269.5,756.66" class="edge-bg"/><path d="M269.5,726.29 C269.5,735.84 269.5,746.44 269.5,756.66" class="edge"/><polygon class="arrow" points="273.11,756.47 269.5,766.77 265.9,756.47"/></g>
+    <g class="gray"><path d="M531.95,613.21 C500.07,647.23 454.65,692.37 409.5,725.99 391.2,739.61 370.27,752.51 350.26,763.75" class="edge-bg"/><path d="M531.95,613.21 C500.07,647.23 454.65,692.37 409.5,725.99 391.2,739.61 370.27,752.51 350.26,763.75" class="edge"/><polygon class="arrow" points="352.16,766.82 341.4,768.62 348.69,760.5"/></g>
+    <g class="gray"><path d="M106.51,469.48 C94.79,526.86 79.39,645.54 129.5,725.99 138.73,740.8 151.84,753.04 166.38,763.08" class="edge-bg"/><path d="M106.51,469.48 C94.79,526.86 79.39,645.54 129.5,725.99 138.73,740.8 151.84,753.04 166.38,763.08" class="edge"/><polygon class="arrow" points="168.22,759.98 174.98,768.55 164.35,766.06"/></g>
+    <g class="gray"><path d="M269.5,839.25 C269.5,848.72 269.5,859.26 269.5,869.54" class="edge-bg"/><path d="M269.5,839.25 C269.5,848.72 269.5,859.26 269.5,869.54" class="edge"/><polygon class="arrow" points="273.11,869.53 269.5,879.83 265.9,869.53"/></g>
+    <g class="ink"><rect class="node" x="237" y="0" width="259" height="76" rx="14"/><circle class="well" cx="268" cy="38" r="20"/><use xlink:href="#i-grid" transform="translate(254.8,24.8) scale(.55)"/><text x="387.5" y="32.5" class="main">data.py</text><text x="387.5" y="55.5" class="sub">make_blobs (seeded)</text></g>
+    <g class="blue"><rect class="node" x="264.5" y="121" width="204" height="68" rx="14"/><circle class="well" cx="295.5" cy="155" r="20"/><use xlink:href="#i-stack" transform="translate(282.3,141.8) scale(.55)"/><text x="387.5" y="161" class="main">X: 3000 x 2000</text></g>
+    <g class="violet"><rect class="node" x="0" y="400.99" width="229" height="68" rx="14"/><circle class="well" cx="31" cy="434.99" r="20"/><use xlink:href="#i-scale" transform="translate(17.8,421.79) scale(.55)"/><text x="135.5" y="440.99" class="main">K-Means baseline</text></g>
+    <g class="blue"><rect class="node" x="209" y="234" width="315" height="122" rx="14"/><circle class="well" cx="240" cy="295" r="20"/><use xlink:href="#i-filter" transform="translate(226.8,281.8) scale(.55)"/><text x="387.5" y="266.5" class="main">projector</text><text x="387.5" y="289.5" class="sub">SparseRandomProjection /</text><text x="387.5" y="312.5" class="sub">GaussianRandomProjection</text><text x="387.5" y="335.5" class="sub">/ PCA</text></g>
+    <g class="blue"><rect class="node" x="259.5" y="400.99" width="214" height="68" rx="14"/><circle class="well" cx="290.5" cy="434.99" r="20"/><use xlink:href="#i-stack" transform="translate(277.3,421.79) scale(.55)"/><text x="387.5" y="440.99" class="main">X_proj: 3000 x k</text></g>
+    <g class="blue"><rect class="node" x="143.5" y="529.49" width="252" height="68" rx="14"/><circle class="well" cx="174.5" cy="563.49" r="20"/><use xlink:href="#i-graph" transform="translate(161.3,550.29) scale(.55)"/><text x="290.5" y="569.49" class="main">K-Means (k clusters)</text></g>
+    <g class="blue"><rect class="node" x="143.5" y="657.99" width="252" height="68" rx="14"/><circle class="well" cx="174.5" cy="691.99" r="20"/><use xlink:href="#i-clock" transform="translate(161.3,678.79) scale(.55)"/><text x="290.5" y="697.99" class="main">silhouette, ARI, time</text></g>
+    <g class="blue"><rect class="node" x="422.5" y="513.99" width="306" height="99" rx="14"/><circle class="well" cx="453.5" cy="563.49" r="20"/><use xlink:href="#i-code" transform="translate(440.3,550.29) scale(.55)"/><text x="596.5" y="546.49" class="main">jl.py distance_preservation</text><text x="596.5" y="569.49" class="sub">sample 300 rows, pairwise</text><text x="596.5" y="592.49" class="sub">rel. error</text></g>
+    <g class="blue"><rect class="node" x="118" y="770.99" width="303" height="68" rx="14"/><circle class="well" cx="149" cy="804.99" r="20"/><use xlink:href="#i-file" transform="translate(135.8,791.79) scale(.55)"/><text x="290.5" y="810.99" class="main">ResultRow -&gt; results/*.csv</text></g>
+    <g class="ink"><rect class="node" x="142.5" y="883.99" width="254" height="76" rx="14"/><circle class="well" cx="173.5" cy="921.99" r="20"/><use xlink:href="#i-bars" transform="translate(160.3,908.79) scale(.55)"/><text x="290.5" y="916.49" class="main">plot.py</text><text x="290.5" y="939.49" class="sub">PNG (log-x) or ASCII</text></g>
+  </g>
+</svg>
