@@ -1,7 +1,9 @@
-# sparse-random-projection-lab
+# Sparse random projections for clustering
 
 A small, reproducible experiment on **sparse random projections** as a cheap
 dimensionality-reduction step before clustering.
+
+[Run the project](#running-it) · [Code map](#code-map)
 
 The question: if you have 3 000 points in 2 000 dimensions and want to run K-Means, how
 far can you shrink the data with a *random* linear map, one that never looks at the
@@ -21,7 +23,7 @@ comparison.
 
 * **Random projections approximately preserve pairwise distances.** The
   [Johnson-Lindenstrauss lemma](https://scikit-learn.org/stable/modules/random_projection.html#the-johnson-lindenstrauss-lemma)
-  says any `n` points can be mapped into `k = O(log n / eps^2)` dimensions by a random
+  says any `n` points can be mapped into $`k=O(\log(n)/\varepsilon^2)`$ dimensions by a random
   linear map with every pairwise distance distorted by at most `1 +/- eps`. Nothing about
   the map depends on the data, so it costs one matrix multiply and no fitting.
 * **Clustering only needs distances.** K-Means (and silhouette) are functions of
@@ -30,11 +32,11 @@ comparison.
   [Achlioptas (2001)](https://doi.org/10.1006/jcss.2003.1608) and
   [Li, Hastie and Church (2006)](https://doi.org/10.1145/1150402.1150436) showed that a
   matrix with entries in `{-1, 0, +1}` and only a small fraction of non-zeros works just
-  as well. scikit-learn's default density is `1 / sqrt(n_features)`, so for 2 000 features
+  as well. scikit-learn's default density for $`d`$ features is $`1/\sqrt{d}`$, so for 2 000 features
   only about 2.2 % of the entries are non-zero; the projection matrix for 2000 -> 500 is
   0.3 MB sparse versus 8 MB dense, and for 60 000 -> 500 it is 1.5 MB versus 240 MB.
   Sparse inputs (bag-of-words, one-hot) are projected without ever being densified.
-* **The JL bound is very conservative.** For 3 000 points and `eps = 0.1` it demands
+* **The JL bound is very conservative.** For 3 000 points and $`\varepsilon=0.1`$ it demands
   6 862 dimensions, more than the original 2 000; the measured mean distortion at 300
   components is only 2.5 %, and clustering is unaffected down to about 100 components.
 
@@ -43,8 +45,8 @@ comparison.
 | | Sparse random projection | PCA |
 |---|---|---|
 | Fitting | none (data-independent) | needs an SVD pass over the data |
-| Cost for `n x d -> n x k` | one sparse matmul, `O(n * d * density * k)` | `O(n * d * k)` randomized, more for exact |
-| Memory | `~ d * k / sqrt(d)` entries | dense `d x k` components plus the data |
+| Cost for $`n\times d\to n\times k`$ | one sparse matmul, $`O(ndk/\sqrt d)`$ | $`O(ndk)`$ randomized, more for exact |
+| Memory | $`\approx dk/\sqrt d`$ entries | dense `d x k` components plus the data |
 | Very low target dims (2-10) | poor: too few random directions to keep distances | good: keeps the highest-variance directions |
 | Moderate dims (>= ~50-100 for this data) | as good as the original, fastest option | slightly better but slower |
 | Streaming / online / huge `d` | natural fit; matrix can even be regenerated from a seed | awkward |
@@ -88,21 +90,7 @@ chosen method, clusters, and asks `jl.py` to score distance preservation; every 
 the sweep is a `ResultRow` that `experiment.py` writes to CSV; `compare_pca.py` reuses
 `run_sweep` once per method; `plot.py` reads any of those CSVs.
 
-```mermaid
-flowchart LR
-  D["data.py<br/>make_blobs (seeded)"] --> X["X: 3000 x 2000"]
-  X --> B["K-Means baseline"]
-  X --> P["projector<br/>SparseRandomProjection / GaussianRandomProjection / PCA"]
-  P --> XP["X_proj: 3000 x k"]
-  XP --> K["K-Means (k clusters)"]
-  K --> S["silhouette, ARI, time"]
-  X --> J["jl.py distance_preservation<br/>sample 300 rows, pairwise rel. error"]
-  XP --> J
-  S --> R["ResultRow -> results/*.csv"]
-  J --> R
-  B --> R
-  R --> PL["plot.py<br/>PNG (log-x) or ASCII"]
-```
+![Sparse random projections for clustering workflow from data.py to plot.py](docs/architecture.svg)
 
 ## Running it
 
@@ -199,7 +187,7 @@ Two things to read from this table:
 * Sparse and Gaussian random projection are statistically indistinguishable in quality.
   On a 2 000-feature input the dense Gaussian matrix is only 16 MB, so BLAS makes it as
   fast as the sparse kernel here; the sparse variant's advantage is memory
-  (`~ 1/sqrt(d)` of the entries) and native sparse input, which matters when `d` is in
+  ($`\approx 1/\sqrt d`$ of the entries) and native sparse input, which matters when `d` is in
   the tens of thousands or more.
 
 `python -m srp.plot results/sparse.csv --ascii`:
