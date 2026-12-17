@@ -23,15 +23,15 @@ comparison.
 
 * **Random projections approximately preserve pairwise distances.** The
   [Johnson-Lindenstrauss lemma](https://scikit-learn.org/stable/modules/random_projection.html#the-johnson-lindenstrauss-lemma)
-  says any `n` points can be mapped into $`k=O(\log(n)/\varepsilon^2)`$ dimensions by a random
-  linear map with every pairwise distance distorted by at most `1 +/- eps`. Nothing about
+  says any $`n`$ points can be mapped into $`k=O(\log(n)/\varepsilon^2)`$ dimensions by a random
+  linear map that preserves squared pairwise distances within a factor of $`1\pm\varepsilon`$. Nothing about
   the map depends on the data, so it costs one matrix multiply and no fitting.
 * **Clustering only needs distances.** K-Means (and silhouette) are functions of
   pairwise distances, so if distances survive, cluster structure survives.
 * **The sparse variant is faster and memory-light.** Instead of a dense Gaussian matrix,
   [Achlioptas (2001)](https://doi.org/10.1006/jcss.2003.1608) and
   [Li, Hastie and Church (2006)](https://doi.org/10.1145/1150402.1150436) showed that a
-  matrix with entries in `{-1, 0, +1}` and only a small fraction of non-zeros works just
+  matrix with entries in $`\{-1,0,+1\}`$ and only a small fraction of non-zeros works just
   as well. scikit-learn's default density for $`d`$ features is $`1/\sqrt{d}`$, so for 2 000 features
   only about 2.2 % of the entries are non-zero; the projection matrix for 2000 -> 500 is
   0.3 MB sparse versus 8 MB dense, and for 60 000 -> 500 it is 1.5 MB versus 240 MB.
